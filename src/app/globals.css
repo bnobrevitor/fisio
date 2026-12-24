@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+   Design tokens — Fisio (fita de kinesio)
+   Convenção hsl(var(--token)) para compatibilidade com shadcn/ui.
+   Contraste conferido para AA em texto normal.
+   ========================================================================= */
+@layer base {
+  /* =======================================================================
+     Fisio — mundo "fita de kinesio".
+     Chão cinza frio de consultório, superfícies brancas com fio de 1px,
+     tinta grafite. As cores da fita (ciano, magenta) vivem nas faixas e em
+     poucos estados; o resto fica neutro. Contraste conferido para AA.
+     ======================================================================= */
+  :root {
+    --background: 200 9% 95.5%;      /* #F2F4F5 chão */
+    --foreground: 216 9% 10%;        /* #17191C tinta */
+    --card: 0 0% 100%;
+    --card-foreground: 216 9% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 9% 10%;
+    --muted: 204 10% 92.5%;          /* degrau de superfície */
+    --muted-foreground: 210 7% 38%;  /* #59626B secundário, 5.6:1 no chão */
+    --subtle: 210 5% 42%;            /* rótulos de régua, meta */
+    --border: 216 9% 10% / 0.09;
+    --input: 216 9% 10% / 0.16;
+
+    /* Tinta: botão primário e texto forte */
+    --ink: 216 9% 10%;
+    --ink-foreground: 0 0% 100%;
+
+    /* Fita ciano: pacote, seleção, links (versão escura para texto) */
+    --primary: 199 88% 31%;          /* #09699A texto/link 5.9:1 */
+    --primary-foreground: 0 0% 100%;
+    --primary-muted: 199 75% 93%;
+    --primary-muted-foreground: 199 92% 23%;
+    --tape: 198 91% 42%;             /* #0A93CC fita */
+
+    /* Fita magenta: agora, avulsa, o que pede atenção */
+    --accent: 338 68% 46%;           /* #C4265F, 5.3:1 com branco */
+    --accent-foreground: 0 0% 100%;
+    --accent-muted: 338 70% 95%;
+    --accent-muted-foreground: 338 72% 32%;
+    --tape-2: 338 67% 51%;           /* #D62E6E fita */
+
+    --secondary: 204 10% 92.5%;
+    --secondary-foreground: 216 9% 14%;
+
+    /* Semânticos, abafados para caber na paleta */
+    --success: 158 64% 27%;
+    --success-foreground: 0 0% 100%;
+    --success-muted: 158 40% 93%;
+    --warning: 338 72% 32%;
+    --warning-foreground: 0 0% 100%;
+    --warning-muted: 338 70% 95%;
+    --destructive: 2 68% 44%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-muted: 2 80% 96%;
+
+    --ring: 198 91% 42%;
+    --radius: 0.625rem;              /* 10px controles; painéis 16px */
+
+    --shadow-1: 0 1px 2px hsl(216 9% 10% / 0.05);
+    --shadow-2: 0 2px 6px hsl(216 9% 10% / 0.07), 0 1px 2px hsl(216 9% 10% / 0.04);
+    --shadow-3: 0 8px 24px hsl(216 9% 10% / 0.10), 0 2px 6px hsl(216 9% 10% / 0.05);
+    --shadow-pop: 0 12px 32px hsl(216 9% 10% / 0.14);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--tape) / 0.22);
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: hsl(var(--tape));
+  }
+
+  /* Foco visível — teclado é requisito. :focus-visible não polui o clique. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Headings herdam o tracking negativo do design system. */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  /* Scrollbar discreta (webkit) — polimento sem estridência. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+@layer utilities {
+  /* Conteúdo só para leitor de tela, revelável no foco (skip link). */
+  .sr-only-focusable:focus {
+    @apply not-sr-only fixed left-4 top-4 z-50 rounded-md bg-background px-4 py-2 shadow-lg;
+  }
+
+  /* Números tabulares para preço e hora — colunas alinhadas. */
+  .nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Horas e números de medida: mono tabular. */
+  .figure {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* Respeita quem pediu menos movimento. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}

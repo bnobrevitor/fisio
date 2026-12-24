@@ -1,0 +1,335 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  /// Sobe a cada troca de senha: sessões emitidas antes deixam de valer.
+  sessionVersion Int       @default(0)
+  failedLogins   Int       @default(0)
+  lockedUntil    DateTime?
+  createdAt    DateTime @default(now())
+}
+
+/// Linha única (id = 1).
+model Settings {
+  id                     Int    @id @default(1)
+  therapistName          String @default("")
+  therapistCpf           String @default("")
+  crefito                String @default("")
+  clinicName             String @default("")
+  clinicAddress          String @default("")
+  clinicPhone            String @default("")
+  defaultPriceCents      Int    @default(0)
+  defaultDurationMinutes Int    @default(50)
+  dayStartHour           Int    @default(7)
+  dayEndHour             Int    @default(20)
+  /// Agendamento online (página pública /agendar).
+  bookingEnabled         Boolean @default(false)
+  /// Passo entre horários oferecidos.
+  slotIntervalMinutes    Int     @default(60)
+  /// Folga depois de cada sessão.
+  bufferMinutes          Int     @default(10)
+  /// Antecedência mínima para pedir horário.
+  minLeadHours           Int     @default(12)
+  /// Até quantos dias à frente o paciente pode pedir.
+  bookingDays            Int     @default(14)
+}
+
+/// Grade semanal de atendimento (usada no agendamento online).
+model Availability {
+  id          String @id @default(cuid())
+  /// 0 = domingo ... 6 = sábado.
+  weekday     Int
+  /// Minutos desde 00:00 no fuso da clínica. 540 = 09:00.
+  startMinute Int
+  /// Exclusivo; > startMinute.
+  endMinute   Int
+
+  @@unique([weekday, startMinute])
+}
+
+/// Período sem atendimento (férias, feriado, compromisso).
+model Blackout {
+  id      String   @id @default(cuid())
+  startAt DateTime
+  endAt   DateTime
+  reason  String?
+
+  @@index([startAt, endAt])
+}
+
+model Patient {
+  id               String    @id @default(cuid())
+  name             String
+  cpf              String
+  birthDate        DateTime? @db.Date
+  sex              String?
+  phone            String
+  email            String?
+  occupation       String?
+  guardianName     String?
+  emergencyContact String?
+  address          String?
+  referredBy       String?
+  notes            String?
+  /// Consentimento (LGPD) para lembrete automático por WhatsApp e e-mail 30 min antes da sessão.
+  autoReminders    Boolean   @default(false)
+  archivedAt       DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  assessments  Assessment[]
+  packages     Package[]
+  sessions     Session[]
+  charges      Charge[]
+  scaleResults ScaleResult[]
+  homePrograms HomeProgram[]
+  documents    Document[]
+  pushSubscriptions PushSubscription[]
+
+  @@index([name])
+}
+
+enum AssessmentKind {
+  INITIAL
+  REASSESSMENT
+  DISCHARGE
+}
+
+/// Avaliação/reavaliação/alta. O conteúdo clínico rico (anamnese, mapa de dor,
+/// goniometria, força, testes, sinais vitais...) fica em `data` (ver lib/clinical/assessment.ts).
+model Assessment {
+  id               String         @id @default(cuid())
+  patientId        String
+  patient          Patient        @relation(fields: [patientId], references: [id])
+  kind             AssessmentKind @default(INITIAL)
+  template         String         @default("GENERAL")
+  date             DateTime       @db.Date
+  chiefComplaint   String         @default("")
+  medicalDiagnosis String         @default("")
+  /// Diagnóstico cinesiológico-funcional (o do fisio).
+  diagnosis        String         @default("")
+  prognosis        String         @default("")
+  plan             String         @default("")
+  /// [{ text, achieved }]
+  goals            Json           @default("[]")
+  data             Json           @default("{}")
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  scaleResults ScaleResult[]
+
+  @@index([patientId, date])
+}
+
+/// Escala/questionário aplicado (Oswestry, LEFS, TUG...). Ver lib/clinical/scales.ts.
+model ScaleResult {
+  id           String      @id @default(cuid())
+  patientId    String
+  patient      Patient     @relation(fields: [patientId], references: [id])
+  assessmentId String?
+  assessment   Assessment? @relation(fields: [assessmentId], references: [id])
+  scale        String
+  date         DateTime    @db.Date
+  answers      Json
+  score        Float
+  createdAt    DateTime    @default(now())
+
+  @@index([patientId, scale, date])
+}
+
+model Package {
+  id            String    @id @default(cuid())
+  patientId     String
+  patient       Patient   @relation(fields: [patientId], references: [id])
+  totalSessions Int
+  priceCents    Int
+  purchasedAt   DateTime  @db.Date
+  expiresAt     DateTime? @db.Date
+  createdAt     DateTime  @default(now())
+
+  sessions Session[]
+  charges  Charge[]
+
+  @@index([patientId])
+}
+
+enum SessionStatus {
+  SCHEDULED
+  DONE
+  NO_SHOW
+  CANCELLED
+}
+
+model Session {
+  id              String        @id @default(cuid())
+  patientId       String
+  patient         Patient       @relation(fields: [patientId], references: [id])
+  packageId       String?
+  package         Package?      @relation(fields: [packageId], references: [id])
+  startsAt        DateTime
+  durationMinutes Int
+  /// Só para avulsa; null em sessão de pacote.
+  priceCents      Int?
+  status          SessionStatus @default(SCHEDULED)
+  noShowCharged   Boolean       @default(false)
+  confirmedAt     DateTime?
+  /// Pedido feito pelo paciente na página pública; null = marcado pela clínica.
+  requestedAt     DateTime?
+  /// Quando a clínica aceitou o pedido online.
+  approvedAt      DateTime?
+  /// Quando o lembrete automático pelo WhatsApp saiu (evita mandar duas vezes).
+  reminderSentAt  DateTime?
+  createdAt       DateTime      @default(now())
+
+  evolution Evolution?
+  charge    Charge?
+
+  @@index([startsAt])
+  @@index([patientId, startsAt])
+}
+
+/// Evolução SOAP da sessão.
+model Evolution {
+  id         String   @id @default(cuid())
+  sessionId  String   @unique
+  session    Session  @relation(fields: [sessionId], references: [id])
+  painLevel  Int?
+  subjective String   @default("")
+  objective  String   @default("")
+  /// Condutas aplicadas (chaves de lib/clinical/catalog.ts ou texto livre).
+  procedures Json     @default("[]")
+  exercises  String   @default("")
+  analysis   String   @default("")
+  plan       String   @default("")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  versions EvolutionVersion[]
+}
+
+/// Cópia do conteúdo anterior, gravada a cada edição.
+model EvolutionVersion {
+  id          String    @id @default(cuid())
+  evolutionId String
+  evolution   Evolution @relation(fields: [evolutionId], references: [id])
+  snapshot    Json
+  /// Quando esse conteúdo foi escrito (o updatedAt dele na época).
+  writtenAt   DateTime
+  replacedAt  DateTime  @default(now())
+
+  @@index([evolutionId])
+}
+
+/// Programa de exercícios para casa. `token` permite ao paciente abrir sem login.
+model HomeProgram {
+  id        String    @id @default(cuid())
+  patientId String
+  patient   Patient   @relation(fields: [patientId], references: [id])
+  title     String
+  notes     String    @default("")
+  /// [{ key?, name, sets, reps, hold, frequency, notes, video? }]
+  items     Json
+  token     String    @unique
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  checkins ProgramCheckin[]
+
+  @@index([patientId])
+}
+
+/// Dia em que o paciente marcou "Fiz hoje" no link do programa.
+model ProgramCheckin {
+  id        String      @id @default(cuid())
+  programId String
+  program   HomeProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  day       DateTime    @db.Date
+  createdAt DateTime    @default(now())
+
+  @@unique([programId, day])
+}
+
+enum DocumentKind {
+  ATTESTATION
+  ATTENDANCE
+  REPORT
+  CONSENT
+}
+
+/// Documento emitido (atestado, declaração, relatório, termo). Guardado como foi emitido.
+model Document {
+  id        String       @id @default(cuid())
+  patientId String
+  patient   Patient      @relation(fields: [patientId], references: [id])
+  kind      DocumentKind
+  title     String
+  body      String
+  issuedAt  DateTime     @db.Date
+  createdAt DateTime     @default(now())
+
+  @@index([patientId])
+}
+
+enum PaymentMethod {
+  PIX
+  CASH
+  CREDIT_CARD
+  DEBIT_CARD
+  TRANSFER
+}
+
+/// Parcela de pacote ou cobrança de sessão avulsa/falta.
+model Charge {
+  id                String         @id @default(cuid())
+  patientId         String
+  patient           Patient        @relation(fields: [patientId], references: [id])
+  packageId         String?
+  package           Package?       @relation(fields: [packageId], references: [id])
+  sessionId         String?        @unique
+  session           Session?       @relation(fields: [sessionId], references: [id])
+  installmentNumber Int?
+  amountCents       Int
+  dueDate           DateTime       @db.Date
+  paidAt            DateTime?      @db.Date
+  paymentMethod     PaymentMethod?
+  createdAt         DateTime       @default(now())
+
+  @@index([dueDate])
+  @@index([paidAt])
+  @@index([patientId])
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  date        DateTime @db.Date
+  description String
+  category    String
+  amountCents Int
+  createdAt   DateTime @default(now())
+
+  @@index([date])
+}
+
+/// Aparelho do paciente inscrito na notificação do site (Web Push). A própria inscrição é o consentimento.
+model PushSubscription {
+  id        String   @id @default(cuid())
+  patientId String
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  @@index([patientId])
+}

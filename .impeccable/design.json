@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T01:07:50+00:00",
+  "title": "Design System: Fisio",
+  "extensions": {
+    "colorMeta": {
+      "floor": {
+        "role": "neutral",
+        "displayName": "Chão",
+        "canonical": "hsl(200 9% 95.5%)",
+        "cssVar": "--background",
+        "tonalRamp": [
+          "#242728",
+          "#3A4245",
+          "#566167",
+          "#728188",
+          "#939FA5",
+          "#B4BCC0",
+          "#D5DADC",
+          "#F2F2F3"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Tinta grafite",
+        "canonical": "hsl(216 9% 10%)",
+        "cssVar": "--ink",
+        "tonalRamp": [
+          "#242628",
+          "#3A3F45",
+          "#565D67",
+          "#727B88",
+          "#939AA5",
+          "#B4B9C0",
+          "#D5D8DC",
+          "#F2F2F3"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Superfície",
+        "canonical": "hsl(0 0% 100%)",
+        "cssVar": "--card",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5E5E5E",
+          "#7D7D7D",
+          "#9C9C9C",
+          "#BABABA",
+          "#D9D9D9",
+          "#F2F2F2"
+        ]
+      },
+      "surface-step": {
+        "role": "neutral",
+        "displayName": "Degrau",
+        "canonical": "hsl(204 10% 92.5%)",
+        "cssVar": "--muted",
+        "tonalRamp": [
+          "#242729",
+          "#394146",
+          "#556068",
+          "#707F89",
+          "#929EA5",
+          "#B3BCC1",
+          "#D5DADD",
+          "#F1F2F3"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Tinta secundária",
+        "canonical": "hsl(210 7% 38%)",
+        "cssVar": "--muted-foreground",
+        "tonalRamp": [
+          "#252628",
+          "#3B4044",
+          "#585E65",
+          "#747D86",
+          "#959CA3",
+          "#B5BABF",
+          "#D6D9DB",
+          "#F2F2F3"
+        ]
+      },
+      "ink-subtle": {
+        "role": "neutral",
+        "displayName": "Tinta sutil",
+        "canonical": "hsl(210 5% 56%)",
+        "cssVar": "--subtle",
+        "tonalRamp": [
+          "#252627",
+          "#3D4043",
+          "#5A5E63",
+          "#777D83",
+          "#979CA1",
+          "#B7BABE",
+          "#D7D9DB",
+          "#F2F2F3"
+        ]
+      },
+      "cyan-text": {
+        "role": "primary",
+        "displayName": "Ciano de texto",
+        "canonical": "hsl(199 88% 31%)",
+        "cssVar": "--primary",
+        "tonalRamp": [
+          "#122E3A",
+          "#085478",
+          "#0B7DB1",
+          "#0FA5EB",
+          "#44BCF3",
+          "#7ED0F7",
+          "#B7E5FA",
+          "#ECF5F9"
+        ]
+      },
+      "cyan-wash": {
+        "role": "primary",
+        "displayName": "Lavado ciano",
+        "canonical": "hsl(199 75% 93%)",
+        "cssVar": "--primary-muted",
+        "tonalRamp": [
+          "#152D37",
+          "#105170",
+          "#1878A5",
+          "#1F9FDB",
+          "#51B7E6",
+          "#87CDEE",
+          "#BCE3F5",
+          "#EDF4F8"
+        ]
+      },
+      "cyan-wash-text": {
+        "role": "primary",
+        "displayName": "Texto do lavado ciano",
+        "canonical": "hsl(199 92% 23%)",
+        "cssVar": "--primary-muted-foreground",
+        "tonalRamp": [
+          "#112E3B",
+          "#05557A",
+          "#087EB5",
+          "#0AA7F0",
+          "#40BDF7",
+          "#7BD1F9",
+          "#B6E6FC",
+          "#EBF5F9"
+        ]
+      },
+      "tape-cyan": {
+        "role": "primary",
+        "displayName": "Fita ciano",
+        "canonical": "hsl(198 91% 42%)",
+        "cssVar": "--tape",
+        "tonalRamp": [
+          "#112F3B",
+          "#06577A",
+          "#0881B4",
+          "#0BAAEF",
+          "#41C0F6",
+          "#7BD3F9",
+          "#B6E7FC",
+          "#EBF5F9"
+        ]
+      },
+      "magenta": {
+        "role": "secondary",
+        "displayName": "Magenta",
+        "canonical": "hsl(338 68% 46%)",
+        "cssVar": "--accent",
+        "tonalRamp": [
+          "#361722",
+          "#6B1434",
+          "#9F1E4D",
+          "#D22866",
+          "#DF588A",
+          "#E98BAE",
+          "#F3BFD2",
+          "#F7EDF1"
+        ]
+      },
+      "magenta-wash": {
+        "role": "secondary",
+        "displayName": "Lavado magenta",
+        "canonical": "hsl(338 70% 95%)",
+        "cssVar": "--accent-muted",
+        "tonalRamp": [
+          "#361622",
+          "#6C1334",
+          "#A01C4D",
+          "#D42566",
+          "#E15689",
+          "#EA8AAD",
+          "#F4BED2",
+          "#F8EDF1"
+        ]
+      },
+      "magenta-wash-text": {
+        "role": "secondary",
+        "displayName": "Texto do lavado magenta",
+        "canonical": "hsl(338 72% 32%)",
+        "cssVar": "--accent-muted-foreground",
+        "tonalRamp": [
+          "#371622",
+          "#6E1234",
+          "#A21A4C",
+          "#D72365",
+          "#E35488",
+          "#EC89AD",
+          "#F4BDD1",
+          "#F8EDF1"
+        ]
+      },
+      "tape-magenta": {
+        "role": "secondary",
+        "displayName": "Fita magenta",
+        "canonical": "hsl(338 67% 51%)",
+        "cssVar": "--tape-2",
+        "tonalRamp": [
+          "#361722",
+          "#6A1534",
+          "#9E1F4D",
+          "#D12967",
+          "#DE598A",
+          "#E88CAE",
+          "#F2BFD2",
+          "#F7EDF1"
+        ]
+      },
+      "success": {
+        "role": "semantic",
+        "displayName": "Sucesso",
+        "canonical": "hsl(158 64% 27%)",
+        "cssVar": "--success",
+        "tonalRamp": [
+          "#18352A",
+          "#17694B",
+          "#229B6E",
+          "#2DCD92",
+          "#5CDBAD",
+          "#8EE6C6",
+          "#C0F1DF",
+          "#EDF7F4"
+        ]
+      },
+      "success-wash": {
+        "role": "semantic",
+        "displayName": "Lavado sucesso",
+        "canonical": "hsl(158 40% 93%)",
+        "cssVar": "--success-muted",
+        "tonalRamp": [
+          "#1D2F29",
+          "#265947",
+          "#398468",
+          "#4BAF8A",
+          "#74C3A6",
+          "#9FD6C1",
+          "#C9E8DD",
+          "#EFF5F3"
+        ]
+      },
+      "destructive": {
+        "role": "semantic",
+        "displayName": "Erro",
+        "canonical": "hsl(2 68% 44%)",
+        "cssVar": "--destructive",
+        "tonalRamp": [
+          "#361817",
+          "#6B1714",
+          "#9F221E",
+          "#D22E28",
+          "#DF5C58",
+          "#E98E8B",
+          "#F3C0BF",
+          "#F7EDED"
+        ]
+      },
+      "destructive-wash": {
+        "role": "semantic",
+        "displayName": "Lavado erro",
+        "canonical": "hsl(2 80% 96%)",
+        "cssVar": "--destructive-muted",
+        "tonalRamp": [
+          "#391514",
+          "#73100D",
+          "#AA1813",
+          "#E12019",
+          "#EB514C",
+          "#F18783",
+          "#F7BCBA",
+          "#F8EDEC"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "figure-hero": {
+        "displayName": "Hora do próximo",
+        "purpose": "Só a hora do próximo atendimento em Hoje."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Horas, contagens, dinheiro, CPF; classe .figure."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Nome do paciente na ficha."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nome do próximo paciente em Hoje."
+      },
+      "section": {
+        "displayName": "Seção",
+        "purpose": "Títulos de painel."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido, nome nas faixas."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos, legendas, metadados, badges."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-1",
+        "value": "0 1px 2px hsl(216 9% 10% / 0.05)",
+        "purpose": "Item ativo da navegação no rail/sidebar."
+      },
+      {
+        "name": "shadow-2",
+        "value": "0 2px 6px hsl(216 9% 10% / 0.07), 0 1px 2px hsl(216 9% 10% / 0.04)",
+        "purpose": "Token disponível; sem uso de superfície recorrente."
+      },
+      {
+        "name": "shadow-3",
+        "value": "0 8px 24px hsl(216 9% 10% / 0.10), 0 2px 6px hsl(216 9% 10% / 0.05)",
+        "purpose": "Botão de salvar fixo da avaliação longa."
+      },
+      {
+        "name": "shadow-pop",
+        "value": "0 12px 32px hsl(216 9% 10% / 0.14)",
+        "purpose": "Camadas sobrepostas."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-smooth",
+        "value": "cubic-bezier(0.2,0.8,0.2,1)",
+        "purpose": "Curva padrão de transições e entradas."
+      },
+      {
+        "name": "duration-state",
+        "value": "150ms",
+        "purpose": "Cor, borda, filtro e transform em hover/active/foco."
+      },
+      {
+        "name": "press-scale",
+        "value": "scale(0.98)",
+        "purpose": "Botão em :active."
+      },
+      {
+        "name": "fade-up",
+        "value": "fade-up 0.24s cubic-bezier(0.2,0.8,0.2,1)",
+        "purpose": "Entrada de conteúdo (translateY 6px)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.001ms",
+        "purpose": "prefers-reduced-motion zera animações e transições."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "<768px",
+        "purpose": "Barra inferior fixa, cinco destinos."
+      },
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "Rail de ícones de 72px."
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "purpose": "Sidebar de 224px com rótulos; Hoje em duas colunas."
+      }
+    ],
+    "focus": {
+      "ring": "2px hsl(198 91% 42%) com offset 2px no fundo",
+      "input": "borda ciano + halo 2px ciano a 25%"
+    }
+  },
+  "components": [
+    {
+      "name": "Botão primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal do painel, em tinta grafite.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Abrir sessão</button>",
+      "css": ":host{--background:200 9% 95.5%;--ink:216 9% 10%;--card:0 0% 100%;--muted:204 10% 92.5%;--muted-foreground:210 7% 38%;--subtle:210 5% 42%;--tape:198 91% 42%;--tape-2:338 67% 51%;--primary-muted:199 75% 93%;--primary-muted-foreground:199 92% 23%;--accent-muted:338 70% 95%;--accent-muted-foreground:338 72% 32%;--input:216 9% 10% / 0.16;--border:216 9% 10% / 0.09;font-family:\"Atkinson Hyperlegible\",system-ui,sans-serif;font-size:15px;color:hsl(var(--ink))} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:10px;font:inherit;font-size:15px;border:0;cursor:pointer;transition:background-color 150ms cubic-bezier(0.2,0.8,0.2,1),color 150ms cubic-bezier(0.2,0.8,0.2,1),transform 150ms cubic-bezier(0.2,0.8,0.2,1)} .ds-btn:active{transform:scale(0.98)} .ds-btn:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--tape))} .ds-btn-primary{background:hsl(var(--ink));color:#fff} .ds-btn-primary:hover{background:hsl(var(--ink) / 0.85)}"
+    },
+    {
+      "name": "Botão outline",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Ação par ao lado do primário.",
+      "html": "<button class=\"ds-btn ds-btn-outline\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg>WhatsApp</button>",
+      "css": ":host{--background:200 9% 95.5%;--ink:216 9% 10%;--card:0 0% 100%;--muted:204 10% 92.5%;--muted-foreground:210 7% 38%;--subtle:210 5% 42%;--tape:198 91% 42%;--tape-2:338 67% 51%;--primary-muted:199 75% 93%;--primary-muted-foreground:199 92% 23%;--accent-muted:338 70% 95%;--accent-muted-foreground:338 72% 32%;--input:216 9% 10% / 0.16;--border:216 9% 10% / 0.09;font-family:\"Atkinson Hyperlegible\",system-ui,sans-serif;font-size:15px;color:hsl(var(--ink))} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:10px;font:inherit;font-size:15px;border:0;cursor:pointer;transition:background-color 150ms cubic-bezier(0.2,0.8,0.2,1),color 150ms cubic-bezier(0.2,0.8,0.2,1),transform 150ms cubic-bezier(0.2,0.8,0.2,1)} .ds-btn:active{transform:scale(0.98)} .ds-btn:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--tape))} .ds-btn-outline{background:hsl(var(--card));color:hsl(var(--ink));box-shadow:inset 0 0 0 1px hsl(var(--input))} .ds-btn-outline:hover{background:hsl(var(--muted))}"
+    },
+    {
+      "name": "Botão ghost",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Ações de cabeçalho de painel.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\">Agenda</button>",
+      "css": ":host{--background:200 9% 95.5%;--ink:216 9% 10%;--card:0 0% 100%;--muted:204 10% 92.5%;--muted-foreground:210 7% 38%;--subtle:210 5% 42%;--tape:198 91% 42%;--tape-2:338 67% 51%;--primary-muted:199 75% 93%;--primary-muted-foreground:199 92% 23%;--accent-muted:338 70% 95%;--accent-muted-foreground:338 72% 32%;--input:216 9% 10% / 0.16;--border:216 9% 10% / 0.09;font-family:\"Atkinson Hyperlegible\",system-ui,sans-serif;font-size:15px;color:hsl(var(--ink))} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:10px;font:inherit;font-size:15px;border:0;cursor:pointer;transition:background-color 150ms cubic-bezier(0.2,0.8,0.2,1),color 150ms cubic-bezier(0.2,0.8,0.2,1),transform 150ms cubic-bezier(0.2,0.8,0.2,1)} .ds-btn:active{transform:scale(0.98)} .ds-btn:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--tape))} .ds-btn-ghost{height:36px;padding:0 12px;font-size:14px;background:transparent;color:hsl(var(--muted-foreground))} .ds-btn-ghost:hover{background:hsl(var(--muted));color:hsl(var(--ink))}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Rótulo, input de 44px e foco ciano.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Telefone</span><input class=\"ds-input\" placeholder=\"(11) 90000-0000\"></label>",
+      "css": ":host{--background:200 9% 95.5%;--ink:216 9% 10%;--card:0 0% 100%;--muted:204 10% 92.5%;--muted-foreground:210 7% 38%;--subtle:210 5% 42%;--tape:198 91% 42%;--tape-2:338 67% 51%;--primary-muted:199 75% 93%;--primary-muted-foreground:199 92% 23%;--accent-muted:338 70% 95%;--accent-muted-foreground:338 72% 32%;--input:216 9% 10% / 0.16;--border:216 9% 10% / 0.09;font-family:\"Atkinson Hyperlegible\",system-ui,sans-serif;font-size:15px;color:hsl(var(--ink))} .ds-field{display:flex;flex-direction:column;gap:6px} .ds-label{font-size:14px;color:hsl(var(--muted-foreground))} .ds-input{height:44px;padding:0 12px;border-radius:10px;border:1px solid hsl(var(--input));background:hsl(var(--card));font:inherit;font-size:16px;transition:border-color 150ms,box-shadow 150ms} .ds-input::placeholder{color:hsl(var(--subtle))} .ds-input:hover{border-color:hsl(var(--ink) / 0.25)} .ds-input:focus-visible{outline:none;border-color:hsl(var(--tape));box-shadow:0 0 0 2px hsl(var(--tape) / 0.25)}"
+    },
+    {
+      "name": "Painel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Superfície branca, fio de 1px, raio 16, sem sombra.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-title\">Pendências <span class=\"ds-fig\">3</span></h2><p class=\"ds-meta\">Uma lista só, por paciente e quando.</p></section>",
+      "css": ":host{--background:200 9% 95.5%;--ink:216 9% 10%;--card:0 0% 100%;--muted:204 10% 92.5%;--muted-foreground:210 7% 38%;--subtle:210 5% 42%;--tape:198 91% 42%;--tape-2:338 67% 51%;--primary-muted:199 75% 93%;--primary-muted-foreground:199 92% 23%;--accent-muted:338 70% 95%;--accent-muted-foreground:338 72% 32%;--input:216 9% 10% / 0.16;--border:216 9% 10% / 0.09;font-family:\"Atkinson Hyperlegible\",system-ui,sans-serif;font-size:15px;color:hsl(var(--ink))} .ds-panel{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;padding:20px} .ds-panel-title{display:flex;gap:8px;margin:0;font-size:15px;font-weight:700} .ds-fig{margin-left:auto;font-family:\"Red Hat Mono\",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:400;font-size:14px;color:hsl(var(--subtle))} .ds-meta{margin:4px 0 0;font-size:13px;color:hsl(var(--muted-foreground))}"
+    },
+    {
+      "name": "Navegação",
+      "kind": "nav",
+      "description": "Destino ativo com ícone ciano e pastilha branca (≥768px).",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item\" aria-current=\"page\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z\"/></svg>Hoje</a><a class=\"ds-nav-item\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 10h18M8 2v4M16 2v4\"/></svg>Agenda</a></nav>",
+      "css": ":host{--background:200 9% 95.5%;--ink:216 9% 10%;--card:0 0% 100%;--muted:204 10% 92.5%;--muted-foreground:210 7% 38%;--subtle:210 5% 42%;--tape:198 91% 42%;--tape-2:338 67% 51%;--primary-muted:199 75% 93%;--primary-muted-foreground:199 92% 23%;--accent-muted:338 70% 95%;--accent-muted-foreground:338 72% 32%;--input:216 9% 10% / 0.16;--border:216 9% 10% / 0.09;font-family:\"Atkinson Hyperlegible\",system-ui,sans-serif;font-size:15px;color:hsl(var(--ink))} .ds-nav{display:flex;flex-direction:column;gap:2px;width:224px;padding:12px;background:hsl(var(--muted))} .ds-nav-item{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;color:hsl(var(--muted-foreground));text-decoration:none;transition:color 150ms,background-color 150ms} .ds-nav-item:hover{color:hsl(var(--ink));background:hsl(var(--card) / 0.6)} .ds-nav-item[aria-current=page]{color:hsl(var(--ink));background:hsl(var(--card));box-shadow:0 1px 2px hsl(216 9% 10% / 0.05)} .ds-nav-item[aria-current=page] svg{color:hsl(var(--tape))} .ds-nav-item:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--tape))}"
+    },
+    {
+      "name": "Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Pílula de estado, fundo lavado e texto na cor.",
+      "html": "<span class=\"ds-badge ds-badge-p\">Pacote</span> <span class=\"ds-badge ds-badge-a\">Avulsa</span>",
+      "css": ":host{--background:200 9% 95.5%;--ink:216 9% 10%;--card:0 0% 100%;--muted:204 10% 92.5%;--muted-foreground:210 7% 38%;--subtle:210 5% 42%;--tape:198 91% 42%;--tape-2:338 67% 51%;--primary-muted:199 75% 93%;--primary-muted-foreground:199 92% 23%;--accent-muted:338 70% 95%;--accent-muted-foreground:338 72% 32%;--input:216 9% 10% / 0.16;--border:216 9% 10% / 0.09;font-family:\"Atkinson Hyperlegible\",system-ui,sans-serif;font-size:15px;color:hsl(var(--ink))} .ds-badge{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:9999px;font-size:13px;line-height:1} .ds-badge-p{background:hsl(var(--primary-muted));color:hsl(var(--primary-muted-foreground))} .ds-badge-a{background:hsl(var(--accent-muted));color:hsl(var(--accent-muted-foreground))}"
+    },
+    {
+      "name": "Faixa do dia",
+      "kind": "custom",
+      "refersTo": "tape-package",
+      "description": "Assinatura: régua do dia com faixas por tom e linha magenta do agora.",
+      "html": "<ol class=\"ds-day\"><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-t\">08:00</span><span class=\"ds-tape ds-done\"><span>Ana Souza</span><span>Realizada</span></span></a></li><li class=\"ds-row\"><span class=\"ds-t ds-now-t\">09:12</span><span class=\"ds-now\"></span></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-t\">09:30</span><span class=\"ds-tape ds-pkg\"><span>Carlos Lima</span><span class=\"ds-f\">4/10</span></span></a></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-t\">10:30</span><span class=\"ds-tape ds-hi\"><span>Dona Iracema</span><span class=\"ds-f\">2/8</span></span></a></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-t\">11:30</span><span class=\"ds-tape ds-single\"><span>Paula Reis</span><span>avulsa</span></span></a></li></ol>",
+      "css": ":host{--background:200 9% 95.5%;--ink:216 9% 10%;--card:0 0% 100%;--muted:204 10% 92.5%;--muted-foreground:210 7% 38%;--subtle:210 5% 42%;--tape:198 91% 42%;--tape-2:338 67% 51%;--primary-muted:199 75% 93%;--primary-muted-foreground:199 92% 23%;--accent-muted:338 70% 95%;--accent-muted-foreground:338 72% 32%;--input:216 9% 10% / 0.16;--border:216 9% 10% / 0.09;font-family:\"Atkinson Hyperlegible\",system-ui,sans-serif;font-size:15px;color:hsl(var(--ink))} .ds-day{list-style:none;margin:0;padding:0} .ds-row{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:12px;padding:4px 0;color:inherit;text-decoration:none} .ds-row:focus-visible{outline:none;border-radius:9999px;box-shadow:0 0 0 2px hsl(var(--tape))} .ds-t,.ds-f{font-family:\"Red Hat Mono\",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-0.01em} .ds-t{font-size:14px;color:hsl(var(--subtle))} .ds-f{font-size:13px;opacity:.8} .ds-tape{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:0 16px;border-radius:9999px;transition:filter 150ms} .ds-row:hover .ds-tape{filter:brightness(0.97)} .ds-pkg{background:hsl(var(--primary-muted));color:hsl(var(--primary-muted-foreground))} .ds-single{background:hsl(var(--accent-muted));color:hsl(var(--accent-muted-foreground))} .ds-hi{background:hsl(var(--ink));color:#fff} .ds-done{background:hsl(var(--muted));color:hsl(var(--muted-foreground))} .ds-now-t{font-size:13px;color:hsl(338 68% 46%)} .ds-now{position:relative;height:2px;border-radius:9999px;background:hsl(var(--tape-2))} .ds-now::before{content:\"\";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:9999px;background:hsl(var(--tape-2))}"
+    },
+    {
+      "name": "Fita do pacote",
+      "kind": "custom",
+      "refersTo": "package-segment",
+      "description": "Sessões do pacote como segmentos: feitas, atual, agendadas, livres.",
+      "html": "<div class=\"ds-pk\"><span class=\"u\"></span><span class=\"u\"></span><span class=\"u\"></span><span class=\"s cur\"></span><span class=\"s\"></span><span></span><span></span><span></span></div>",
+      "css": ":host{--background:200 9% 95.5%;--ink:216 9% 10%;--card:0 0% 100%;--muted:204 10% 92.5%;--muted-foreground:210 7% 38%;--subtle:210 5% 42%;--tape:198 91% 42%;--tape-2:338 67% 51%;--primary-muted:199 75% 93%;--primary-muted-foreground:199 92% 23%;--accent-muted:338 70% 95%;--accent-muted-foreground:338 72% 32%;--input:216 9% 10% / 0.16;--border:216 9% 10% / 0.09;font-family:\"Atkinson Hyperlegible\",system-ui,sans-serif;font-size:15px;color:hsl(var(--ink))} .ds-pk{display:flex;gap:4px;max-width:320px} .ds-pk span{flex:1;height:10px;border-radius:9999px;background:hsl(var(--ink) / 0.08)} .ds-pk .u{background:hsl(var(--tape))} .ds-pk .s{background:hsl(var(--tape) / 0.35)} .ds-pk .cur{outline:2px solid hsl(var(--ink));outline-offset:1px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A fita de kinesio aplicada",
+    "overview": "**Creative North Star: \"A fita de kinesio aplicada\"**\n\nO dia do fisio é lido como fitas aplicadas sobre um chão de consultório: faixas de ponta arredondada carregam horário, sessão e progresso do pacote. Todo o resto é chão cinza frio, superfície branca com fio de 1px e tinta grafite. A cor existe para dizer *que tipo de atendimento é este*, nunca para decorar a moldura.\n\nO app é operado em pé, com uma mão, no celular entre pacientes e no iPad ao lado da maca. Por isso a hierarquia vem de contraste de tamanho (a hora do próximo atendimento em 56px mono contra rótulos de 13px), não de cor nem de sombra. Recusa o painel de cartões brancos verde-azulado de todo sistema de clínica e qualquer cara de spa ou bem-estar.",
+    "keyCharacteristics": [
+      "Moldura neutra; as cores da fita vivem só dentro de faixas, segmentos e gráficos.",
+      "Uma família de texto (Atkinson Hyperlegible) e mono (Red Hat Mono) só para números.",
+      "Plano: fio de 1px separa, sombra quase não existe.",
+      "Faixas com raio total; painéis 16px; controles 10px.",
+      "Alvos de toque de 44px ou mais em tudo que é operado."
+    ],
+    "rules": [
+      {
+        "name": "The Tape-Only Color Rule",
+        "body": "Ciano, magenta e preto saturados aparecem só dentro de faixas, segmentos de pacote, linhas do agora e gráficos. Botões, cabeçalhos, navegação e painéis ficam neutros com tinta; a única cor de fita na moldura é o ícone ativo da navegação e a aba ativa (ciano).",
+        "section": "colors"
+      },
+      {
+        "name": "The One Tape Per Meaning Rule",
+        "body": "Ciano = pacote/agendada, magenta = agora, avulsa ou atenção, preto = paciente com 65 anos ou mais. Não troque o significado de uma fita por estética.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is For Numbers Rule",
+        "body": "Red Hat Mono só envolve números (hora, contagem, valor, medida). Palavras ao lado ficam em Atkinson, mesmo no mesmo span visual.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "Nada de rótulo em caixa alta com tracking acima de títulos. Títulos de seção são 15px negrito em caixa normal.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Not Shadow Rule",
+        "body": "Painéis nunca ganham sombra; se precisa separar, é fio de 1px ou degrau de cinza.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** manter a moldura em chão #F2F4F5, superfície branca, fio de 1px e tinta #17191C.",
+      "**Do** usar tinta grafite para o botão primário e ciano #096995 para links.",
+      "**Do** escolher o tom da faixa por `toneFor`; preto para pacientes com 65+ anos.",
+      "**Do** envolver todo número de hora, contagem e valor em `.figure` (Red Hat Mono tabular).",
+      "**Do** garantir 44px em todo alvo operável (botões, faixas, abas, slots da grade); 48px em linhas de lista.",
+      "**Do** mostrar contagens honestas do pacote (feitas, agendadas, restantes).",
+      "**Do** pôr o WhatsApp como ícone ao lado do telefone; como botão só no painel do próximo.",
+      "**Do** transicionar só cor, borda, filtro e transform, em 150ms com `cubic-bezier(0.2,0.8,0.2,1)`; tudo cai a zero com `prefers-reduced-motion`.",
+      "**Do** manter o foco visível: anel ciano de 2px com offset 2px; inputs com borda e halo ciano."
+    ],
+    "donts": [
+      "**Don't** pintar botões, cabeçalhos, painéis ou ícones soltos com ciano ou magenta saturados.",
+      "**Don't** usar âmbar ou amarelo para aviso; atenção é magenta.",
+      "**Don't** pôr sombra em painéis nem trocar o fio por elevação.",
+      "**Don't** usar mono em palavras, nem Atkinson em peso 500 (a fonte só carrega 400 e 700).",
+      "**Don't** usar rótulos em caixa alta com tracking como kicker de seção.",
+      "**Don't** usar tinta sutil #666C71 como única portadora de informação essencial; não passa AA em texto normal.",
+      "**Don't** dividir pendências em várias listas; é uma lista só.",
+      "**Don't** usar imagens raster ou ilustração de bem-estar; a marca é a fita em SVG."
+    ]
+  }
+}
